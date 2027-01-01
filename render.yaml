@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: shadow-harvest-pwa
+    runtime: node
+    plan: starter
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: KIMI_AGENTGW_API_KEY
+        sync: false
+      - key: KIMI_AGENTGW_BASE_URL
+        sync: false
+      - key: APP_ID
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
